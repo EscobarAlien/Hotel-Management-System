@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | HotelHut</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="./editProfile.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+</head>
+<body style="background: #f4f7f6; padding-top: 120px;">
+    <nav class="nav_container">
+        <div class="nav_side nav_left">
+          <div class="menu_trigger" id="menuBtn">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav_side nav_center">
+          <div id="logo">
+            <a href="../homePage/index.html" class="logo_link">
+              <div class="logo_icon">H</div>
+              <div class="logo_name">HotelHut</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav_side nav_right">
+          <div class="profile_dropdown_container" id="profileNode">
+            </div>
+        </div>
+    </nav>
+
+    <div class="fullscreen_menu" id="fullMenu">
+        <div class="menu_header">
+            <div class="menu_trigger close_icon_box" id="closeBtn">
+                <div class="hamburger active">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="menu_mini_logo">
+                <span class="mini_h">H</span> Hotel<span>Hut</span>
+            </div>
+            <div class="investors_nav">Investors <i class="fas fa-arrow-trend-up"></i></div>
+              </div>
+            <div class="menu_content">
+                <div class="primary_links" id="navigation">
+                    </div>
+            <div class="secondary_links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Impact Reporting</a>
+                <a href="#">Safety Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="profile_wrapper container mt-5">
+        <div class="row g-4">
+            <aside class="col-lg-4">
+                <div class="glass_card profile_sidebar sticky-top" style="top: 110px;">
+                    <div class="avatar_section">
+                        <div class="profile_image_node">
+                            <div class="avatar_wrapper">
+                                <div id="userAvatarContainer" class="large_avatar">
+                                    <span id="userInitials">R</span>
+                                </div>
+                                <label for="avatarUpload" class="edit_avatar_btn">
+                                    <i class="fas fa-camera"></i>
+                                </label>
+                                <input type="file" id="avatarUpload" hidden accept="image/*">
+                            </div>
+
+                            <button id="removePhotoBtn" class="btn_remove_photo" style="display:none;">
+                                <i class="fas fa-trash-alt"></i> Remove Photo
+                            </button>
+                        </div>
+                        
+                        <h3 id="displayFullName" class="fw-bold mt-3">Ronny Khan</h3>
+                        <span id="displayRole" class="role_badge mb-4">Elite Member</span>
+                    </div>
+
+                    <div class="profile_completion mt-2 text-start">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="small fw-bold text-muted">Profile Strength</span>
+                            <span id="strengthText" class="small fw-bold text-gold">0%</span>
+                        </div>
+                        <div class="progress_bar_container">
+                            <div id="strengthBar" class="progress_fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar_menu mt-4">
+                        <div class="stat_box">
+                            <div class="stat_item_row">
+                                <i class="fas fa-fingerprint"></i>
+                                <div><span>Account ID</span><p id="displayId">#0000</p></div>
+                            </div>
+                            <div class="stat_item_row">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div><span>Joined Since</span><p id="displayJoinedDate">--</p></div>
+                            </div>
+                            <div class="stat_item_row">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="stat"><span>Status</span><p class="status_active">Active</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="col-lg-8">
+                <div class="glass_card mb-4">
+                    <h4 class="card_title"><i class="fas fa-user-edit text-gold me-2"></i> Identity Details</h4>
+                    <form id="editProfileForm" class="mt-4">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="luxury_input_group">
+                                    <label for="userName">Full Name</label>
+                                    <input type="text" id="userName" placeholder="Your Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="luxury_input_group">
+                                    <label for="userEmail">Email (Verified)</label>
+                                    <input type="email" id="userEmail" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="luxury_input_group">
+                                    <label for="userMobile">Phone Number</label>
+                                    <input type="tel" id="userMobile" placeholder="+91 ...">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="luxury_input_group">
+                                    <label for="userGender">Gender</label>
+                                    <select id="userGender">
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="action_bar">
+                            <button type="submit" class="btn_luxury_save mt-4">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="glass_card mb-4">
+                    <h4 class="card_title"><i class="fas fa-cog text-gold me-2"></i> Account Preferences</h4>
+                    <div class="toggle_list mt-3">
+                        <div class="toggle_item">
+                            <div class="toggle_text">
+                                <h6>Email Notifications</h6>
+                                <p class="small text-muted">Get real-time booking alerts.</p>
+                            </div>
+                            <label for="notifToggle" class="custom_switch">
+                                <input type="checkbox" title="Notify Toggle" id="notifToggle" checked>
+                                <span></span>
+                            </label>
+                        </div>
+                        <div class="toggle_item">
+                            <div class="toggle_text">
+                                <h6>Two-Step Verification</h6>
+                                <p class="small text-muted">Secure your account with 2FA logic.</p>
+                            </div>
+                            <label for="twoStepToggle" class="custom_switch">
+                                <input type="checkbox" title="Two-Step Verification" id="twoStepToggle">
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass_card danger_card">
+                    <h4 class="card_title text-danger"><i class="fas fa-shield-alt me-2"></i> Security & Deletion</h4>
+                    <p class="text-muted small mt-2">Actions here are permanent. Deleting your account will purge all elite history.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <button class="btn_outline_danger" id="deactivateBtn">Deactivate Account</button>
+                        <button class="btn_solid_danger" id="deleteBtn">Delete Permanently</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="./editProfile.js"></script>
+    <script src="../navbar/navbar.js"></script>
+    <script src="../bootstrap/bootstrap.js"></script>
+</body>
+</html>

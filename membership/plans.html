@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Plans | HotelHut Elite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="./plans.css" />
+</head>
+<body style="padding-top: 80px;">
+    <nav class="nav_container">
+        <div class="nav_side nav_left">
+          <div class="menu_trigger" id="menuBtn">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav_side nav_center">
+          <div id="logo">
+            <a href="../homePage/index.html" class="logo_link">
+              <div class="logo_icon">H</div>
+              <div class="logo_name">HotelHut</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav_side nav_right">
+          <div class="profile_dropdown_container" id="profileNode">
+            </div>
+        </div>
+    </nav>
+
+    <div class="fullscreen_menu" id="fullMenu">
+        <div class="menu_header">
+            <div class="menu_trigger close_icon_box" id="closeBtn">
+                <div class="hamburger active">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="menu_mini_logo">
+                <span class="mini_h">H</span> Hotel<span>Hut</span>
+            </div>
+            <div class="investors_nav">Investors <i class="fas fa-arrow-trend-up"></i></div>
+              </div>
+            <div class="menu_content">
+                <div class="primary_links" id="navigation">
+                    </div>
+            <div class="secondary_links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Impact Reporting</a>
+                <a href="#">Safety Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="membership_wrapper container">
+        <header class="plans_header">
+            <div class="header_badge">PROVENANCE REWARDS</div>
+            <h1>The Height of <span>Privilege.</span></h1>
+            <p>Access a world of bespoke services, curated experiences, and absolute comfort.</p>
+        </header>
+
+        <section class="mb-5">
+            <div class="status_glass_card">
+                <div class="row align-items-center">
+                    <div class="col-md-4 border-end-custom">
+                        <div class="status_user_info">
+                            <div id="userPill" class="initials_circle">R</div>
+                            <div>
+                                <h4 id="welcomeName">Elite Member</h4>
+                                <span class="badge_current" id="currentLevelBadge">Silver Tier</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 px-4">
+                        <div class="points_stats_row">
+                            <div class="p_stat"><span>Tier Status</span><h5 id="currentLevelText">Silver</h5></div>
+                            <div class="p_stat"><span>Total Points</span><h5 id="userPoints">12</h5></div>
+                            <div class="p_stat"><span>Expiry</span><h5>31 DEC 2026</h5></div>
+                        </div>
+                        <div class="progress_bar_wrapper mt-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span id="nextGoalText">Goal: Gold</span>
+                                <span id="pointsNeededText">18 to go</span>
+                            </div>
+                            <div class="elite_progress_bar">
+                                <div class="elite_progress_fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="plans_grid row g-4 justify-content-center">
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="plan_card silver_tier" id="plan-Silver">
+                    <div class="plan_top"><h6>Silver</h6><h2>Free</h2></div>
+                    <ul class="plan_features">
+                        <li><i class="fas fa-check"></i> 5% Discount on Suites</li>
+                        <li><i class="fas fa-check"></i> Free WiFi</li>
+                        <li><i class="fas fa-check"></i> Earn 1 Point per night</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Late Check-out</li>
+                    </ul>
+                    <button class="btn_plan upgrade_btn" id="btn-Silver" disabled>Current</button>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="plan_card gold_tier" id="plan-Gold">
+                    <div class="plan_top"><h6>Gold</h6><h2>₹1,762</h2></div>
+                    <ul class="plan_features">
+                        <li><i class="fas fa-check"></i> 10% Discount on Suites</li>
+                        <li><i class="fas fa-check"></i> Ultra-Fast WiFi</li>
+                        <li><i class="fas fa-check"></i> Earn 1.5 Points per night</li>
+                        <li><i class="fas fa-check"></i> 2PM Late Check-out</li>
+                    </ul>
+                    <button class="btn_plan upgrade_btn" data-name="Gold" data-price="1762">Upgrade</button>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="plan_card diamond_tier featured" id="plan-Diamond">
+                    <div class="popular_label">Most Popular</div>
+                    <div class="plan_top"><h6>Diamond</h6><h2>₹2,850</h2></div>
+                    <ul class="plan_features">
+                        <li><i class="fas fa-check"></i> 15% Discount on All Rooms</li>
+                        <li><i class="fas fa-check"></i> Free Airport Pickup</li>
+                        <li><i class="fas fa-check"></i> Earn 3 Points per night</li>
+                        <li><i class="fas fa-check"></i> Dedicated Concierge</li>
+                    </ul>
+                    <button class="btn_plan upgrade_btn" data-name="Diamond" data-price="2850">Get Diamond</button>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="plan_card plat_tier" id="plan-Platinum">
+                    <div class="plan_top"><h6>Platinum</h6><h2>₹4,544</h2></div>
+                    <ul class="plan_features">
+                        <li><i class="fas fa-check"></i> 20% Discount on Rooms</li>
+                        <li><i class="fas fa-check"></i> Private Butler</li>
+                        <li><i class="fas fa-check"></i> Earn 5 Points per night</li>
+                        <li><i class="fas fa-check"></i> Late Night Stays</li>
+                    </ul>
+                    <button class="btn_plan upgrade_btn" data-name="Platinum" data-price="4544">Go Platinum</button>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="plan_card elite_tier" id="plan-Elite">
+                    <div class="plan_top"><h6>Elite</h6><h2>₹7,999</h2></div>
+                    <ul class="plan_features">
+                        <li><i class="fas fa-check"></i> 25% Discount on All Rooms</li>
+                        <li><i class="fas fa-check"></i> Personal Chef</li>
+                        <li><i class="fas fa-check"></i> Earn 7 Points per night</li>
+                        <li><i class="fas fa-check"></i> Exclusive Events Access</li>
+                    </ul>
+                    <button class="btn_plan upgrade_btn" data-name="Elite" data-price="7999">Be Elite</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="paymentModal" class="payment_overlay">
+        <div class="terminal_card">
+            <div class="terminal_header">
+                <button class="close_btn" onclick="closePayment()">&times;</button>
+                <h5>HotelHut <span>Elite Secure</span></h5>
+                <p>Confirming <span id="targetPlanName"></span> Membership</p>
+                <div class="price_tag" id="targetPlanPrice">₹0</div>
+            </div>
+
+            <div class="terminal_body">
+                <div class="payment_tabs">
+                    <button class="p_tab active" onclick="switchPay('upi')"><i class="fab fa-google-pay"></i> UPI</button>
+                    <button class="p_tab" onclick="switchPay('card')"><i class="fas fa-credit-card"></i> Card</button>
+                </div>
+
+                <div id="pay-upi" class="pay_content">
+                    <div class="qr_mockup">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=HotelHutElitePayment" alt="QR">
+                        <p>Scan with GPay, PhonePe or Paytm</p>
+                    </div>
+                    <div class="luxury_input_group">
+                        <label>Or Enter VPA (UPI ID)</label>
+                        <input type="text" placeholder="username@okaxis">
+                    </div>
+                </div>
+
+                <div id="pay-card" class="pay_content" style="display:none;">
+                    <div class="luxury_input_group">
+                        <label>Cardholder Name</label>
+                        <input type="text" placeholder="Enter Cardholder Name">
+                    </div>
+                    <div class="luxury_input_group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="**** **** **** 4242">
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="luxury_input_group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+                        </div>
+                        <div class="col-6">
+                            <div class="luxury_input_group"><label>CVV</label><input type="password" placeholder="***"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="processPayment" class="btn_pay_elite">Securely Pay & Upgrade</button>
+            <p class="text-muted text-center mt-3 small"><i class="fas fa-shield-halved"></i> 256-bit SSL Encrypted</p>
+        </div>
+    </div>
+
+    <script src="../navbar/navbar.js"></script>
+    <script src="../bootstrap/bootstrap.js"></script>
+    <script src="./plans.js"></script>
+</body>
+</html>

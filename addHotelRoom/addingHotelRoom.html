@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HotelHut | Add Luxury Suite</title>
+  <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="../navbar/navbar.css" />
+  <link rel="stylesheet" href="./addingHotelRoom.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body class="admin_body">
+  <script>
+    (function() {
+      const role = localStorage.getItem("role");
+      // If role is not exactly "admin", redirect immediately
+      if (role !== "admin") {
+        alert("Restricted Access: Adminstrative clearance required.");
+        window.location.href = "../login/login.html";
+      }
+    })();
+  </script>
+  <aside class="admin_sidebar">
+    <div class="sidebar_brand">
+      <div class="brand_box">H</div>
+      <span>Command Center</span>
+    </div>
+    <nav class="sidebar_nav">
+      <a href="../adminDashboard/adminDashboard.html"><i class="fas fa-chart-line"></i> Analytics</a>
+      <a href="#" class="active"><i class="fas fa-plus-circle"></i> Add Room</a>
+      <a href="../myBooking/displayBooking.html"><i class="fas fa-edit"></i> Manage Stays</a>
+      <a href="../roomsPage/rooms.html"><i class="fas fa-door-open"></i> Live View</a>
+    </nav>
+  </aside>
+
+  <main class="admin_main_content">
+    <header class="dashboard_top_bar">
+      <h1>Register <span>Luxury Suite</span></h1>
+      <p class="text-muted">Expand the elite portfolio with high-value accomodations.</p>
+    </header>
+
+    <section class="form_container_glass">
+      <form id="hotelRoomForm" class="row g-4">
+        <div class="col-lg-7">
+          <div class="input_grid">
+            <div class="custom_input_group">
+              <label for="roomNo"><i class="fas fa-hashtag"></i> Room Number</label>
+              <input type="number" name="roomNo" placeholder="e.g., 304" required />
+            </div>
+
+            <div class="custom_input_group">
+              <label for="price"><i class="fas fa-tag"></i> Night Price (₹)</label>
+              <input type="number" name="price" placeholder="r.g., 15000" required />
+            </div>
+
+            <div class="custom_input_group">
+              <label for="roomType"><i class="fas fa-bed"></i> Room Category</label>
+              <select name="roomType" id="roomType">
+                <option value="suit">Executive Suite</option>
+                <option value="deluxe">Grand Deluxe</option>
+                <option value="classic">Classic Heritage</option>
+                <option value="singleRoom">Elite Single</option>
+                <option value="doubleRoom">Elite Double</option>
+              </select>
+            </div>
+
+            <div class="custom_input_group">
+              <label for="capacity"><i class="fas fa-user"></i> Max Occupancy</label>
+              <input type="number" title="Enter Capacity" name="capacity" value="2" min="1" max="6" />
+            </div>
+          </div>
+
+          <div class="custom_input_group mt-4">
+            <label for="amenities"><i class="fas fa-concierge-bell"></i> Suite Amenities</label>
+            <div class="amenities_grid">
+              <label class="check_item"><input type="checkbox" name="amenities" value="WiFi"> WiFi</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="Mini-Bar"> Mini-Bar</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="AC"> Air Conditioner(AC)</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="Sea View"> Sea View</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="Breakfast & Lunch"> Breakfast & Lunch</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="Swimming Pool"> Swimming Pool</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="Dinner"> Dinner</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="Fridge"> Fridge</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="Parlour Services"> Parlour Services</label>
+              <label class="check_item"><input type="checkbox" name="amenities" value="Massage Services"> Massage Services</label>
+            </div>
+          </div>
+
+          <div class="custom_input_group mt-4">
+            <label for="description"><i class="fas fa-align-left"></i> Suite Description</label>
+            <textarea name="description" placeholder="Describe the luxury experience..." rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="media_card">
+            <label for="image_upload" class="d-block mb-3 text-gold">Suite Photography</label>
+            <div class="image_upload_container" id="dropZone">
+              <input type="file" name="file" id="roomImgInput" accept="image/*" hidden />
+              <div class="preview_box" id="imagePreview">
+                <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                <p>Click or drag to upload high-res Image</p>
+              </div>
+            </div>
+
+            <div class="quick_stats_card mt-4">
+              <h6>Live Manifest</h6>
+              <p id="live_status_text" class="small text-muted m-0">Ready for deployment...</p>
+            </div>
+
+            <button type="submit" class="btn_report w-100 mt-4 py-3" id="submitBtn">
+              <i class="fas fa-check-circle me-2"></i> DEPLOY TO PORTFOLIO
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+<script src="../bootstrap/bootstrap.js"></script>
+<script src="../navbar/navbar.js"></script>
+<script src="./addingHotelRoom.js"></script>
+</body>
+</html>

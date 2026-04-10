@@ -1,0 +1,197 @@
+/* plans.css */
+:root {
+    --gold: #c5a059;
+    --dark: #0f172a;
+    --silver: #94a3b8;
+    --diamond: #38bdf8;
+    --plat: #818cf8;
+    --elite: #f43f5e;
+}
+
+body {
+    background-color: blueviolet;
+    overflow-x: hidden;
+}
+
+/* Background Animated Visual */
+.bg_glow {
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+    z-index: -1;
+    animation: float 15s infinite alternate;
+}
+
+@keyframes float {
+    from { 
+        transform: translate(0, 0);
+    } to {
+        transform: translate(20%, 20%);
+    }
+}
+
+/* Header */
+.plans_header {
+    text-align: center;
+    padding: 40px 0 60px;
+}
+
+.header_badge {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-weight: 800;
+    font-size: 0.7rem;
+    margin-bottom: 10px;
+}
+
+.plans_header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.plans_header h1 span {
+    color: var(--gold);
+}
+
+/* Status Terminal */
+.status_glass_card {
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid white;
+    border-radius: 35px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+}
+
+.border-end-custom {
+    border-right: 1px solid #e2e8f0;
+}
+
+.initials_circle {
+    width: 70px;
+    height: 70px;
+    background: var(--gold);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 800;
+    box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+}
+
+.points_stats_row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.p_stat span {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 1px;
+}
+
+.p_stat h5 {
+    margin-top: 5px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.elite_progress_bar {
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.elite_progress_fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #b38f4d);
+    border-radius: 20px;
+    transition: 2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    width: 0%;
+}
+
+/* Plan Cards */
+.plan_card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px 20px;
+    border: 1px solid #edf2f7;
+    transition: 0.4s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.plan_card:hover {
+    transform: scale(1.03) translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.05);
+}
+
+.plan_card.featured {
+    border: 2px solid var(--gold);
+    transform: scale(1.08);
+    background: #fffdf9;
+    z-index: 5;
+}
+
+.popular_label {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2563eb;
+    color: white;
+    padding: 4px 15px;
+    border-radius: 50px;
+    font-size: 0.65rem;
+    font-weight: 800;
+}
+
+.plan_top h6 { text-transform: uppercase; color: #64748b; font-weight: 800; font-size: 0.7rem; }
+
+.plan_top h2 { font-weight: 800; font-size: 1.8rem; margin: 15px 0; }
+
+.features { list-style: none; padding: 0; margin-bottom: 30px; flex-grow: 1; }
+
+.features li { font-size: 0.75rem; margin-bottom: 10px; display: flex; gap: 10px; color: #475569; }
+
+.features i { color: #10b981; }
+
+.btn_plan { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--dark); background: transparent; font-weight: 700; transition: 0.3s; font-size: 0.8rem; }
+
+.btn_plan:hover:not(:disabled) { background: var(--dark); color: white; }
+
+/* Payment Terminal */
+.payment_overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    display: none; justify-content: center; align-items: center; z-index: 100000;
+}
+
+.terminal_card { background: white; width: 90%; max-width: 450px; border-radius: 35px; padding: 40px; position: relative; }
+.price_tag { font-size: 2.5rem; font-weight: 800; color: var(--gold); margin: 10px 0; }
+
+.payment_tabs { display: flex; gap: 10px; margin-bottom: 25px; }
+.p_tab { flex: 1; padding: 12px; border-radius: 12px; border: 1.5px solid #eee; background: none; font-weight: 600; transition: 0.3s; }
+.p_tab.active { border-color: var(--gold); background: #fffdf5; color: var(--gold); }
+
+.qr_mockup { background: #f8fafc; padding: 20px; border-radius: 20px; text-align: center; margin-bottom: 20px; }
+.qr_mockup img { width: 150px; margin-bottom: 10px; }
+
+.luxury_input_group { margin-bottom: 15px; }
+.luxury_input_group label { display: block; font-size: 0.65rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; margin-bottom: 5px; }
+.luxury_input_group input { width: 100%; padding: 12px 15px; border-radius: 12px; border: 1.5px solid #f1f5f9; background: #f8fafc; }
+
+.btn_pay_elite { width: 100%; padding: 18px; border-radius: 15px; background: var(--dark); color: white; border: none; font-weight: 800; letter-spacing: 1px; transition: 0.3s; }
+.btn_pay_elite:hover { background: var(--gold); transform: translateY(-3px); }

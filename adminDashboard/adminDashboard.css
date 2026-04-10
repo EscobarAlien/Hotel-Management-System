@@ -1,0 +1,670 @@
+:root {
+    --gold: #c5a059;
+    --dark-bg: #0f0f0f;
+    --glass-bg: rgba(26, 26, 26, 0.7);
+    --glass-border: rgba(197, 160, 89, 0.2);
+    --card-bg: #1a1a1a;
+    --text-muted: #888;
+}
+
+.admin_body {
+    display: flex;
+    background: #0a0a0a;
+    min-height: 100vh;
+}
+
+.admin_sidebar {
+    width: 280px;
+    height: 100vh;
+    background: #111;
+    position: fixed;
+    border-right: 1px solid #222;
+    padding: 40px 20px;
+    z-index: 100;
+}
+
+.admin_main_content {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 40px 60px;
+}
+
+/* Heading Visibility */
+.dashboard_top_bar h1 {
+    color: white !important;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.dashboard_top_bar h1 span {
+    color: var(--gold);
+}
+
+.sidebar_brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.brand_box {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.sidebar_brand span {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.sidebar_nav a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    color: #888;
+    text-decoration: none;
+    transition: 0.3s;
+    border-radius: 12px;
+    margin-bottom: 5px;
+}
+
+.sidebar_nav a.active, .sidebar_nav a:hover {
+    background: linear-gradient(90deg, rgba(197, 160, 89, 0.1) 0%, rgba(197, 160, 89, 0) 100%);
+    border-left: 3px solid var(--gold);
+    color: var(--gold);
+}
+
+.nav_divider {
+    height: 1px;
+    background: #222;
+    margin: 20px 0;
+}
+
+/* Notification Panel */
+.notifications_trigger {
+    position: relative;
+    cursor: pointer;
+}
+
+.notify_dot {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notifications_panel {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 300px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 15px;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.notifications_panel h6 {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    color: var(--gold);
+    margin: 0;
+}
+
+/* Luxury Table */
+.luxury_table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.luxury_table thead th {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+}
+
+.luxury_table tbody tr {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.luxury_table tbody tr:hover {
+    background: rgba(197, 160, 89, 0.08) !important;
+}
+
+.luxury_table th {
+    background: #1a1a1a;
+    padding: 20px;
+    text-align: left;
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.luxury_table td {
+    padding: 20px;
+    color: #eee;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.luxury_table td:first-child {
+    border-radius: 15px 0 0 15px;
+    border-left: 3px solid transparent;
+}
+
+.luxury_table td:last-child {
+    border-radius: 0 15px 15px 0;
+}
+
+/* Status Indicators */
+.status_container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.dot_available {
+    background-color: #2ecc71;
+    box-shadow: 0 0 10px #2ecc71;
+}
+
+.dot_occupied {
+    background-color: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.status_text {
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+/* Action Buttons */
+.btn_table_action {
+    background: none;
+    border: 1px solid #444;
+    color: #888;
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn_table_action:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.status_pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.pill_available {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+}
+
+.pill_occupied {
+    background: rgba(197, 160, 89, 0.1);
+    color: var(--gold);
+}
+
+.btn_report {
+    width: 100%;
+    background: var(--gold);
+    color: black;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.btn_report:hover {
+    background: var(--text-muted);
+    transform: translateY(-3px);
+}
+
+/* Stat Cards */
+.stats_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.stat_card {
+    background: var(--dark-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px); /* Frosted glass effect */
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid var(--glass-border); /* Subtle gold glow border */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.stat_card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    background: rgba(197, 160, 89, 0.05); /* Very slight gold tint on hover */
+    box-shadow: 0 12px 40px 0 rgba(197, 160, 89, 0.15);
+}
+
+.stat_card i {
+    font-size: 2.5rem;
+    color: var(--gold);
+    opacity: 0.8;
+}
+
+.stat_card p {
+    color: var(--text-muted);
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat_card h2 {
+    color: white;
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+/* Progress Bar Styling */
+.target_card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.target_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.target_header h4 {
+    color: var(--text-muted);
+}
+
+.progress_track {
+    background: #2222;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress_fill {
+    background: var(--gold);
+    height: 100%;
+    width: 0%;
+    transition: width 1.5s ease-in-out;
+}
+
+.target_footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.target_footer strong {
+    color: white;
+}
+
+/* Chart Styling */
+.chart_container {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid #333;
+    height: 100%;
+}
+
+.chart_header {
+    margin-bottom: 30px;
+}
+
+.chart_header h4 {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.chart_header p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* --- Luxury Table Refinement --- */
+.occupancy_section {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid #333;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.table_responsive {
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* Ensure numbers don't shift layout while counting */
+#totalRevenue, #projectedRevenue, #occupancyRate {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+}
+
+/* --- Occupancy Heatmap --- */
+.heatmap_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 15px;
+    padding: 10px;
+}
+
+.room_square {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.room_avail {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    border-color: rgba(46, 204, 113, 0.3);
+}
+
+.room_occupied {
+    background: rgba(197, 160, 89, 0.2);
+    color: var(--gold);
+    border-color: var(--gold);
+    animation: pulseGold 2s infinite; /* Pulsing Gold Effect */
+}
+
+@keyframes pulseGold {
+    0% {
+        box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4);
+    } 70% {
+        box-shadow: 0 0 0 10px rgba(197, 160, 89, 0);
+    } 100% {
+        box-shadow: 0 0 0 0 rgba(197, 160, 89, 0);
+    }
+}
+
+/* --- Inventory Alerts --- */
+.inventory_item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #444;
+}
+
+.item_low {
+    border-left-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.05);
+}
+
+.stock_badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.bg_danger_glass {
+    background: rgba(231, 76, 60, 0.2);
+    color: #ff7675;
+}
+
+/* --- Luxury Modal Styling --- */
+.luxury_modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.modal_content {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    margin: 10% auto;
+    padding: 30px;
+    width: 400px;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: modalSlide 0.4s ease-out;
+}
+
+@keyframes modalSlide {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    } to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.btn_close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Counter UI inside Modal */
+.counter_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.counter_wrapper button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: none;
+    color: var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.counter_wrapper button:hover {
+    background: var(--gold);
+    color: black;
+}
+
+.counter_wrapper input {
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    text-align: center;
+    width: 80px;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* --- Shift Hnadover Widget Styling --- */
+.handover_card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-left: 5px solid var(--gold); /* Executive accent */
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.handover_card::after {
+    content: '\f249'; /* FontAwesome Sticky Note icon */
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    font-size: 5rem;
+    color: rgba(197, 160, 89, 0.03);
+    pointer-events: none;
+}
+
+.handover_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.handover_textarea {
+    width: 100%;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px dashed rgba(197, 160, 89, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    color: #eee;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    resize: none;
+    outline: none;
+    transition: 0.3s;
+}
+
+.handover_textarea:focus {
+    border-color: var(--gold);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.handover_footer {
+    margin-top: 15px;
+    text-align: right;
+    font-style: italic;
+}
+
+@media print {
+    .admin_sidebar {
+        display: none !important; /* Hide sidebar in PDF */ 
+    }
+
+    .admin_main_content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 20px !important;
+    }
+
+    .stat_card, .target_card, .chart_container, .occupancy_section {
+        background: #ffffff !important;
+        border: 1px solid #eeeeee !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+        page-break-inside: avoid; /* Prevents splitting cards accross pages */
+        margin-bottom: 20px !important;
+    }
+
+    h1, h2, h4, p, span {
+        color: #000000 !important;
+    }
+
+    .sub_gold, h1 span, #targetPercentage {
+        color: #c5a059 !important;
+    }
+
+    .luxury_table {
+        border: 1px solid #eee !important;
+    }
+
+    .luxury_table tr {
+        background: #fff !important;
+        border-bottom: 1px solid #eee !important;
+    }
+
+    .luxury_table td, .luxury_table th {
+        color: #333 !important;
+    }
+
+    /* Ensure charts have enough space */
+    canvas {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+}
+
+/* Helper class for manual page breaks */
+.pdf-page-break {
+    page-break-before: always;
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelHut | Elite Living Gallery</title>
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="./rooms.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader-content">
+            <h1 class="display_title">Hotel<span>Hut</span></h1>
+            <div class="loader-line"></div>
+            <p class="loader-text">Curating Luxury...</p>
+        </div>
+    </div>
+
+    <nav class="nav_container">
+        <div class="nav_side nav_left">
+          <div class="menu_trigger" id="menuBtn">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav_side nav_center">
+          <div id="logo">
+            <a href="../homePage/index.html" class="logo_link">
+              <div class="logo_icon">H</div>
+              <div class="logo_name">HotelHut</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav_side nav_right">
+          <div class="profile_dropdown_container" id="profileNode">
+            </div>
+        </div>
+        </nav>
+
+        <div class="fullscreen_menu" id="fullMenu">
+          <div class="menu_header">
+            <div class="menu_trigger close_icon_box" id="closeBtn">
+              <div class="hamburger active">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="menu_mini_logo">
+              <span class="mini_h">H</span> Hotel<span>Hut</span>
+            </div>
+            <div class="investors_nav">Investors <i class="fas fa-arrow-trend-up"></i></div>
+              </div>
+            <div class="menu_content">
+            <div class="primary_links" id="navigation">
+            </div>
+            <div class="secondary_links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Use</a>
+              <a href="#">Impact Reporting</a>
+              <a href="#">Safety Policy</a>
+            </div>
+          </div>
+        </div>
+
+
+    <section class="luxury_rooms_section">
+        <div class="container">
+            <div class="rooms_header text-center">
+                <span class="sub_gold">CURATED ACCOMODATIONS</span>
+                <h1 class="display_title">The Living <span>Gallery</span></h1>
+                <div class="header_line"></div>
+                <p class="header_desc">Each suite is a masterpiece of design, offering an unparalleled blend of comfort and avant-grade luxury</p>
+            </div>
+            
+            <div class="gallery_controls">
+                    <div class="filter_pill_box">
+                        <button class="filter_btn active" data-filter="all">All Collection</button>
+                        <button class="filter_btn" data-filter="suit">Suites</button>
+                        <button class="filter_btn" data-filter="deluxe">Deluxe</button>
+                        <button class="filter_btn" data-filter="classic">Classic</button>
+                        <button class="filter_btn" data-filter="doubleroom">Double</button>
+                        <button class="filter_btn" data-filter="singleroom">Single</button>
+                    </div>
+
+                <div class="sort_wrapper">
+                    <select id="priceSort" class="luxury_select" title="Price Selection">
+                        <option value="default">Sort By: Featured</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-5" id="rooms_container"></div>
+        </div>
+    </section>
+
+    <div id="comparison_bar" class="hidden">
+        <div class="comp_items" id="comp_list"></div>
+        <button id="compare_btn" class="action_btn">Compare Now</button>
+        <button class="close_comp" onclick="clearComparison()" title="Clear Comparison">X</button>
+    </div>
+
+    <div id="comp_modal" class="luxury_detail_overlay hidden">
+        <div class="detail_modal_card p-5">
+            <button class="close_detail" onclick="closeComparison()">X</button>
+            <div class="row" id="comparison_table"></div>
+        </div>
+    </div>
+
+    <footer class="luxury_footer">
+        <div class="container">
+            <div class="footer_grid">
+                <div class="footer_brand">
+                    <h2>Hotel<span>Hut</span></h2>
+                    <p>Curating unparalleled luxury experiences since 2010. Our suites are more than rooms; they are masterpieces of comfort and design.</p>
+                    <div class="social_links mt-4" style="display: flex; gap: 20px; font-size: 1.2rem;">
+                        <a href="#" style="color: #fff;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: #fff;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: #fff;"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="footer_title">Navigation</h5>
+                    <ul class="footer_links">
+                        <li><a href="../homePage/index.html">Home</a></li>
+                        <li><a href="#">The Living Gallery</a></li>
+                        <li><a href="#">Elite Services</a></li>
+                        <li><a href="../contactUs/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="footer_title">Company</h5>
+                    <ul class="footer_links">
+                        <li><a href="../aboutUs/about.html">About Legacy</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="footer_title">Newsletter</h5>
+                    <p style="color: #888; font-size: 0.8rem;">Join the elite club for exclusive member prices and seasonal offers.</p>
+                    <div class="newsletter_box">
+                        <input type="email" placeholder="Your Email Address">
+                        <button type="submit" title="Submit"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer_bottom">
+                <p>&copy; 2026 HotelHut Resort & Spa. All rights reserved.</p>
+                <p>Designed for Ultimate Luxury</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../bootstrap/bootstrap.js"></script>
+    <script src="../navbar/navbar.js"></script>
+    <script src="./rooms.js"></script>
+</body>
+</html>

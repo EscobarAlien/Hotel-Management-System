@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - HotelHut</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./receipt_template.css" />
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+</head>
+<body>
+    <div class="header">
+        <div class="logo-section">
+            <h1>Hotel<span>Hut</span></h1>
+            <p style="font-size: 0.7rem; margin: 0; color: #666;">LUXURY VILLAS & HOTELS</p>
+        </div>
+        <div class="invoice-details">
+            <p><strong>Date:</strong> [INVOICE_DATE]</p>
+            <p><strong>Invoice No:</strong> #HH-00[ROOM_NO]</p>
+        </div>
+    </div>
+
+    <div class="title">
+        <h2>HOTEL RESERVATION CONFIRMATION INVOICE</h2>
+    </div>
+
+    <div class="info-section">
+        <div class="info-box">
+            <h3>GUEST INFORMATION</h3>
+            <p><strong>Name:</strong> [USER_NAME]</p>
+            <p><strong>Contact:</strong> Confirmed via HotelHut App</p>
+        </div>
+        <div class="info-box">
+            <h3>STAY INFORMATION</h3>
+            <p><strong>Check-In:</strong> [CHECK_IN]</p>
+            <p><strong>Check-Out:</strong> [CHECK_OUT]</p>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SERVICE DESCRIPTION</th>
+                <th>RATE</th>
+                <th>NIGHTS</th>
+                <th>TOTAL</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Room Reservation - [ROOM_TYPE] (Room #[ROOM_NO])</td>
+                <td>Rs. [PRICE_PER_NIGHT]</td>
+                <td>[NIGHTS]</td>
+                <td>Rs. [TOTAL_AMOUNT]</td>
+            </tr>
+            <tr>
+                <td>Luxury Amenity Access</td>
+                <td>Included</td>
+                <td>-</td>
+                <td>Rs. 0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="totals">
+        <div class="total-row">
+            <span>Subtotal</span>
+            <span>Rs. [TOTAL_AMOUNT]</span>
+        </div>
+        <div class="total-row">
+            <span>Tax (GST 0%)</span>
+            <span>Rs. 0</span>
+        </div>
+        <div class="total-row grand-total">
+            <span>Grand Total</span>
+            <span>Rs. [TOTAL_AMOUNT]</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h4>Terms & Conditions</h4>
+        <ul>
+            <li>Payment is due by the specified check-in date.</li>
+            <li>Cancellation within 24 hours of reservation will incur a 50% fee.</li>
+            <li>Please retain this invoice for your records.</li>
+        </ul>
+        <p style="text-align: center; margin-top: 30px;">Thank you for choosing <strong>HotelHut</strong> for your ideal holiday.</p>
+    </div>
+    <script src="../bootstrap/bootstrap.js"></script>
+</body>
+</html>

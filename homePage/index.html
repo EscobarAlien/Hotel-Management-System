@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HotelHut | Reserve Your Ideal Holiday</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  </head>
+  <body>
+    <main>
+      
+      <nav class="nav_container">
+        <div class="nav_side nav_left">
+          <div class="menu_trigger" id="menuBtn">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav_side nav_center">
+          <div id="logo">
+            <a href="../homePage/index.html" class="logo_link">
+              <div class="logo_icon">H</div>
+              <div class="logo_name">HotelHut</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav_side nav_right">
+          <div class="profile_dropdown_container" id="profileNode">
+            </div>
+        </div>
+        </nav>
+
+        <div class="fullscreen_menu" id="fullMenu">
+          <div class="menu_header">
+            <div class="menu_trigger close_icon_box" id="closeBtn">
+              <div class="hamburger active">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="menu_mini_logo">
+              <span class="mini_h">H</span> Hotel<span>Hut</span>
+            </div>
+            <div class="investors_nav">Investors <i class="fas fa-arrow-trend-up"></i></div>
+              </div>
+            <div class="menu_content">
+            <div class="primary_links" id="navigation">
+            </div>
+            <div class="secondary_links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Use</a>
+              <a href="#">Impact Reporting</a>
+              <a href="#">Safety Policy</a>
+            </div>
+          </div>
+        </div>
+
+      <header class="hero_section">
+        <div class="hero_content">
+          <h1>Reserve Your <br><span>Ideal Holiday</span></h1>
+          <p>Experience luxury redefined. Book your stay at the most exclusive villas and hotels around the world.</p>
+
+          <div class="search_box">
+            <div class="search_field">
+              <label for="roomType">Room Type</label>
+              <select id="filterType" title="type">
+                <option value="all">All Types</option>
+                <option value="suit">Suit</option>
+                <option value="deluxe">Deluxe</option>
+                <option value="classic">Classic</option>
+                <option value="doubleRoom">Double Room</option>
+              </select>
+            </div>
+            <button class="search_btn">Explore Now</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="luxury_bar container shadow-sm">
+        <div class="row text-center py-4">
+          <div class="col-md-3 border-end">
+            <i class="fas fa-wifi text-accent mb-2"></i>
+            <p class="mb-0">Free Ultra_Fast WiFi</p>
+          </div>
+          <div class="col-md-3 border-end">
+            <i class="fas fa-swimming-pool text-accent mb-2"></i>
+            <p class="mb-0">Infinity Pool Access</p>
+          </div>
+          <div class="col-md-3 border-end">
+            <i class="fas fa-utensils text-accent mb-2"></i>
+            <p class="mb-0">24/7 Fine Dining</p>
+          </div>
+          <div class="col-md-3">
+            <i class="fas fa-concierge-bell text-accent mb-2"></i>
+            <p class="mb-0">Personal Concierge</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="container mt-5">
+        <h2 class="section_title">Explore Our <span>Rooms</span></h2>
+        <div class="room_container row g-4"></div>
+      </section>
+
+      <section class="container mt-5 py-5">
+        <h2 class="section_title">What Our <span>Guests Say</span></h2>
+        <div class="row g-4 mt-2">
+          <div class="col-md-4">
+            <div class="testimonial_card">
+              <div class="stars">★★★★★</div>
+              <p>"An absolute oasis of luxury. The room service and the view from the suit were beyond my expectations."</p>
+              <h6>~ Sophia Reynolds</h6>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial_card">
+              <div class="stars">★★★★★</div>
+              <p>"Seamless booking experience. The automated receipt and instant confirmation gave me great peace of mind." [cite: 17]</p>
+              <h6>~ James Millner</h6>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial_card">
+              <div class="stars">★★★★★</div>
+              <p>"The staff treated us like royalty. HotelHut is now my go-to for every business trip to the city."</p>
+              <h6>~ Mohd Osman Khan</h6>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container mt-5 py-5">
+        <h2 class="section_title">Frequently Asked <span>Questions</span></h2>
+        <div class="accordion mt-4 luxury_accordion" id="hotelFaq">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                What are the standard Check-in and Check-out times?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#hotelFaq">
+              <div class="accordion-body">
+                Our standard check-in time is 2:00 PM and check-out is at 11:00 AM. Early check-in is subject to availability.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapse" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                How can I download my booking receipt?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#hotelFaq">
+              <div class="accordion-body">
+                Once your booking is confirmed, a "Download Receipt" option will appear. You can also retain the digital invoice for your records. [cite: 13]
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                What is your cancellation policy?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#hotelFaq">
+              <div class="accordion-body">
+                Cancellation within 24 hours of reservation will incur a 50% fee.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="main_footer mt-5">
+        <div class="footer_container container">
+          <div class="row g-5">
+            <div class="col-12 col-md-4">
+              <div class="footer_brand">
+                <h2>Hotel<span>Hut</span></h2>
+                <p>Experience unparalleled comfort and luxury in the heart of the city at <span>HotelHut</span>. Book directly through our website for the best rates, exclusive packages, and a memorable stay featuring top-tier amenities.</p>
+                <div class="social_links">
+                  <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                  <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                  <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="#" title="Github"><i class="fab fa-github"></i></a>
+                  <a href="#" title="Youtube"><i class="fab fa-youtube"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-md-2">
+              <h5 class="footer_title">Quick Links</h5>
+              <ul class="footer_links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Our Rooms</a></li>
+                <li><a href="#">My Bookings</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-md-2">
+              <h5 class="footer_title">Contact Info</h5>
+              <ul class="footer_contact">
+                <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
+                <li><i class="fas fa-envelope"></i> support@hotelhut.com</li>
+                <li><i class="fas fa-map-marker-alt"></i> 68 Azad Nagar, Tetari Bazar, Siddharth Nagar, India</li>
+              </ul>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <h5 class="footer_title">Join Our Newsletter</h5>
+              <p>Stay informed through our newsletter and get exclusive luxury offers!</p>
+              <div class="newsletter_box">
+                <input type="email" placeholder="Email address" id="newsEmail">
+                <button type="button" id="newsBtn" title="Send"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer_bottom mt-5">
+            <div class="row align-items-center">
+              <div class="col-md-6 text-center text-md-start">
+                <p>&copy; 2026 HotelHut. All rights reserved. Designed by Mohd Osman Khan.</p>
+              </div>
+              <div class="col-md-6 text-center text-md-end footer_bottom_links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <button id="backToTop" title="Go To Top"><i class="fas fa-chevron-up"></i></button>
+
+      <div id="chatTrigger" title="Customer Support">
+        <i class="fas fa-headset"></i>
+      </div>
+
+      <div id="supportPopup">
+        <div class="chat_header">
+          <div class="header_info">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Bot">
+            <div>
+              <h6>HotelHut Assistant</h6>
+              <p>Online | Typical reply: Instant</p>
+            </div>
+          </div>
+          <span id="closeChat">X</span>
+        </div>
+
+        <div id="chatBody">
+          <div class="message bot_msg">
+            Welcome to HotelHut! How can I assist you with your luxury stay today?
+          </div>
+        </div>
+
+        <div class="chat_footer">
+          <input type="text" id="userInput" placeholder="Type your message...">
+          <button type="button" id="sendMsg" title="Send Message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </main>
+
+    <script src="./script.js" type="module"></script>
+    <script src="../navbar/navbar.js"></script>
+    <script src="../bootstrap/bootstrap.js"></script>
+  </body>
+</html>

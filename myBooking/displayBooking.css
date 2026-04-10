@@ -1,0 +1,364 @@
+:root {
+    --gold: #c5a059;
+    --dark: #111111;
+    --bg-light: #f8f9fa;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Poppins', sans-serif;
+}
+
+.luxury_booking_wrapper {
+    padding-bottom: 100px;
+}
+
+/* Search Bar Styling */
+.search_wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 15px;
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.search_box {
+    background: white;
+    padding: 0 25px;
+    padding-right: 15px !important;
+    border-radius: 50px;
+    flex-grow: 1;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #eee;
+    height: 55px;
+}
+
+.search_box i {
+    color: var(--gold);
+}
+
+.search_box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.results_badge {
+    background: #f0f0f0;
+    color: #666;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid #ddd;
+}
+
+/* Redesign Export Button */
+#adminExportBtn {
+    display: none; /* Controlled by JS */
+    align-items: center;
+    gap: 10px;
+    background: #1d6f42;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(29, 111, 66, 0.2);
+    height: 55px;
+    border: 2px solid transparent;
+}
+
+#adminExportBtn:hover {
+    background: white;
+    color: #1d6f42;
+    border-color: #1d6f42;
+    transform: translateY(-2px);
+}
+
+#adminExportBtn i {
+    font-size: 1.1rem;
+}
+
+/* Grand Total Box */
+.total_spend_box {
+    background: var(--dark);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: flex-end;
+    text-align: right;
+    border-right: 8px solid var(--gold);
+}
+
+.total_spend_box h3 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.total_spend_box h3 span {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+/* Luxury Header */
+.booking_hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1920');
+    background-size: cover;
+    background-position: center;
+    padding: 120px 0 100px;
+    color: white;
+    text-align: center;
+}
+
+.sub_gold {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.booking_hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.booking_hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+/* Booking Ledger */
+.booking_ledger_card {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    margin-top: -50px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+.booking-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid #eee;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.booking-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+}
+
+.suite_info h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stay_dates {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.stay_dates i {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+.status_badge {
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status_confirmed {
+    background: #e8f5ed;
+    color: #27ae60;
+}
+
+.card_actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn_luxury_outline {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: #555;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn_luxury_outline:hover {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+}
+
+.btn_cancel {
+    border-color: #ffeded;
+    color: #e74c3c;
+}
+
+.btn_cancel:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Loader Styles */
+#loader-container {
+    padding: 100px 0;
+    text-align: center;
+    width: 100%;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+/* Section Dividers */
+.section_divider {
+    margin-bottom: 30px;
+}
+
+.header_line_left {
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 10px;
+}
+
+/* Past Stay Muted Look */
+.past-stay-card {
+    opacity: 0.7;
+    filter: grayscale(0.5);
+    background: #fcfcfc !important;
+}
+
+/* Task: Admin Toggle Styling */
+.admin_controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #ddd;
+}
+
+.status_btn {
+    font-size: 0.65rem;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn_checkin:hover {
+    background: #27ae60;
+    color: white;
+    border-color: #27ae60;
+}
+
+.btn_checkout:hover {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+}
+
+.status_checked_in {
+    background: #27ae60;
+    color: white;
+}
+
+.status_checked_out {
+    background: #555;
+    color: white;
+}
+
+/* Star Rating Styling */
+.rating_box {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #fdf9f2;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.star_container {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.star_btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #ccc;
+    transition: 0.2s;
+    padding: 0;
+}
+
+.star_btn.active, .star_btn:hover {
+    color: var(--gold);
+}
+
+.rating_text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rating_badge {
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    } 100% {
+        transform: rotate(360deg);
+    }
+}

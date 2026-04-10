@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HotelHut Navbar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./navbar.css">
+  <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+  <script src="https://fontawesome.com" crossorigin="anonymous"></script>
+</head>
+<body>
+  <nav class="nav_container">
+    <div class="nav_side nav_left">
+        <div class="menu_trigger" id="menuBtn">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav_center">
+        <div id="logo">
+            <a href="../homePage/index.html" class="logo_link">
+                <div class="logo_icon">H</div>
+                <div class="logo_name">HotelHut</div>
+            </a>
+        </div>
+    </div>
+
+    <div class="nav_side nav_right">
+        <div class="profile_dropdown_container" id="profileNode">
+            </div>
+    </div>
+</nav>
+
+<div class="fullscreen_menu" id="fullMenu">
+    <div class="menu_header">
+        <div class="menu_trigger close_icon_box" id="closeBtn">
+            <div class="hamburger active">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="menu_mini_logo">
+            <span class="mini_h">H</span> Hotel<span>Hut</span>
+        </div>
+        <div class="investors_nav">Investors <i class="fas fa-arrow-trend-up"></i></div>
+    </div>
+
+    <div class="menu_content">
+        <div class="primary_links" id="navigation"></div>
+        <div class="secondary_links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Impact Reporting</a>
+            <a href="#">Safety Policy</a>
+        </div>
+    </div>
+</div>
+
+  <script src="./navbar.js"></script>
+  <script src="../bootstrap/bootstrap.js"></script>
+</body>
+</html>

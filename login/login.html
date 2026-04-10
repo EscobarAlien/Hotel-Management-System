@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HotelHut | Elite Access</title>
+    <link rel="stylesheet" href="../registration/registration.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  </head>
+  <body class="luxury_bg">
+    <nav class="nav_container">
+        <div class="nav_side nav_left">
+          <div class="menu_trigger" id="menuBtn">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav_side nav_center">
+          <div id="logo">
+            <a href="../homePage/index.html" class="logo_link">
+              <div class="logo_icon">H</div>
+              <div class="logo_name">HotelHut</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav_side nav_right">
+          <div class="profile_dropdown_container" id="profileNode">
+            </div>
+        </div>
+        </nav>
+
+        <div class="fullscreen_menu" id="fullMenu">
+          <div class="menu_header">
+            <div class="menu_trigger close_icon_box" id="closeBtn">
+              <div class="hamburger active">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="menu_mini_logo">
+              <span class="mini_h">H</span> Hotel<span>Hut</span>
+            </div>
+            <div class="investors_nav">Investors <i class="fas fa-arrow-trend-up"></i></div>
+              </div>
+            <div class="menu_content">
+            <div class="primary_links" id="navigation">
+            </div>
+            <div class="secondary_links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Use</a>
+              <a href="#">Impact Reporting</a>
+              <a href="#">Safety Policy</a>
+            </div>
+          </div>
+        </div>
+
+
+    <main class="luxury_regis_wrapper">
+      <div class="registration_card">
+        <div class="regis_info_panel login_side_panel">
+          <div class="panel_content">
+            <span class="sub_gold">WELCOME BACK</span>
+            <h1>Experience <br><span>Refined Luxury</span></h1>
+            <p>Access your curated dashboard to manage reservation, loyalty points, and exclusive elite services.</p>
+          </div>
+        </div>
+
+        <div class="regis_form_panel">
+          <div class="form_header">
+            <h2>Elite <span>Login</span></h2>
+            <p>Enter your credentials to access the gallery</p>
+          </div>
+
+          <form id="luxuryLoginForm">
+            <div class="input_group mb-4">
+              <label><i class="fas fa-envelope"></i> Email Address</label>
+              <input type="email" name="email" placeholder="name@example.com" required>
+              <span><small>Enter Your Email Address</small></span>
+            </div>
+
+            <div class="input_group mb-4 password_field">
+              <label><i class="fas fa-lock"></i> Password</label>
+              <input type="password" name="password" id="LoginPass" placeholder="••••••••" required>
+              <i class="fas fa-eye toggle_pass" onclick="togglePass('loginPass')"></i>
+              <span><small>Enter Your Password</small></span>
+            </div>
+
+            <div id="adminCodeSection" style="display: none;" class="animate_fade">
+              <div class="input_group mb-4">
+                <label style="color: var(--gold);"><i class="fas fa-shield-alt"></i> Unique Admin Code</label>
+                <input type="text" name="adminCode" id="adminCodeInput" placeholder="HH-ADM-xxxx">
+                <small class="luxury_hint">Verification required for administrative roles.</small>
+              </div>
+            </div>
+            
+            <div class="form_utility mb-4">
+              <div class="remember_me">
+                <input type="checkbox" id="remember">
+                <label for="remember" style="color: white;">Remember Me</label>
+              </div>
+              <a href="#" class="forgot_link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="submit_luxury_btn" id="loginBtn">
+              <span>LOGIN</span>
+              <i class="fas fa-sign-in-alt"></i>
+            </button>
+
+            <div class="social_divider"><span>Secure Login</span></div>
+
+            <p class="login_link">New to HotelHut? <a href="../registration/registration.html">Create Elite Account</a></p>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <div id="loginLoader" class="success_overlay">
+      <div class="success_card">
+        <div class="spinner_luxury"></div>
+        <h2 id="loaderText">Verifying Identity</h2>
+        <p>Securing your luxury session...</p>
+      </div>
+    </div>
+
+    <script src="../navbar/navbar.js"></script>
+    <script src="./login.js"></script>
+    <script src="../registration/registration.js"></script>
+    <script src="../bootstrap/bootstrap.js"></script>
+  </body>
+</html>

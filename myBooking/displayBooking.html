@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HotelHut | My Reservations</title>
+  <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="../navbar/navbar.css" />
+  <link rel="stylesheet" href="./displayBooking.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <nav class="nav_container">
+        <div class="nav_side nav_left">
+          <div class="menu_trigger" id="menuBtn">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav_side nav_center">
+          <div id="logo">
+            <a href="../homePage/index.html" class="logo_link">
+              <div class="logo_icon">H</div>
+              <div class="logo_name">HotelHut</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav_side nav_right">
+          <div class="profile_dropdown_container" id="profileNode">
+            </div>
+        </div>
+        </nav>
+
+        <div class="fullscreen_menu" id="fullMenu">
+          <div class="menu_header">
+            <div class="menu_trigger close_icon_box" id="closeBtn">
+              <div class="hamburger active">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="menu_mini_logo">
+              <span class="mini_h">H</span> Hotel<span>Hut</span>
+            </div>
+            <div class="investors_nav">Investors <i class="fas fa-arrow-trend-up"></i></div>
+              </div>
+            <div class="menu_content">
+            <div class="primary_links" id="navigation">
+            </div>
+            <div class="secondary_links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Use</a>
+              <a href="#">Impact Reporting</a>
+              <a href="#">Safety Policy</a>
+            </div>
+          </div>
+        </div>
+
+
+  <main class="luxury_booking_wrapper">
+    <header class="booking_hero">
+      <div class="container">
+        <span class="sub_gold">ELITE MEMBERSHIP</span>
+        <h1>Your <span>Reservations</span></h1>
+        <p>Manage your curated stays and download administrative invoices.</p>
+      </div>
+    </header>
+
+    <section class="container mt-n5">
+      <div class="search_wrapper mb-4">
+        <div class="search_box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="bookingSearch" placeholder="Search by Guest Name or Room Number..." onkeyup="filterReservations()">
+          <span id="resultsCount" class="results_badge">0 Records</span>
+        </div>
+        <button id="adminExportBtn" onclick="exportToExcel()">
+          <i class="fas fa-file-excel"></i>
+          <span>Export Report</span>
+        </button>
+      </div>
+
+      <div class="booking_ledger_card">
+        <div class="section_divider">
+          <h4 class="sub_gold">Active Reservations</h4>
+          <div class="header_line_left"></div>
+        </div>
+        <div id="activeBookings" class="bookingDetails">
+          </div>
+
+        <div class="section_divider mt-5">
+          <h4 class="sub_gold">Past Masterpieces</h4>
+          <p class="small text-muted">A history of your luxury experiences at HotelHut.</p>
+          <div class="header_line_left"></div>
+        </div>
+        <div id="pastBookings" class="bookingDetails history_grid">
+          </div>
+
+        <div id="totalSpendSummary" class="total_spend_box mt-4" style="display: none;">
+          <div class="spend_content">
+            <span class="sub_gold">LUXURY INVESTMENT</span>
+            <h3>Lifetime Spend: <span id="grandTotalAmount">₹0</span></h3>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div style="display: none;" id="hidden_pdf_target"></div>
+
+  <script src="../bootstrap/bootstrap.js"></script>
+  <script src="../navbar/navbar.js"></script>
+  <script src="./DisplayBooking.js"></script>
+</body>
+</html>

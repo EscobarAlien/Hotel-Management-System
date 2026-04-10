@@ -1,0 +1,745 @@
+:root {
+    --gold: #c5a059;
+    --dark: #121212;
+    --text-gray: #a0a0a0;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- Section 1: Cinematic Hero --- */
+.cinematic_hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1920') center/cover fixed;
+}
+
+.hero_overlay {
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+    color: white;
+}
+
+.hero_text_box h1 {
+    font-size: 5rem;
+    letter-spacing: 15px;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+.brand_sub {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.weather_widget {
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    width: 300px;
+    padding-top: 20px;
+}
+
+.weather_icons {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+    font-size: 2rem;
+    color: var(--text-gray);
+}
+
+.scroll_hint {
+    position: absolute;
+    bottom: 30px;
+    left: 10%;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+}
+
+/* --- Section 2: Content Grid --- */
+.interactive_content {
+    padding: 80px 0;
+}
+
+.content_grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.legacy_title {
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.legacy_title span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.main_desc {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.stat_row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.stat_item h3 {
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.stat_item p {
+    font-size: 0.8rem;
+    color: #888;
+    margin: 0;
+}
+
+.founder_box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 30px;
+}
+
+.founder_box h5 {
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.founder_box p {
+    color: var(--text-gray);
+}
+
+.founder_box img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.main_image_frame {
+    position: relative;
+    border-radius: 40px;
+    overflow: hidden;
+    height: 500px;
+}
+
+.main_image_frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.floating_badge {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.floating_badge:hover {
+    background: var(--gold);
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+/* --- Secction 3: Services --- */
+.services_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.service_card {
+    background: #fdfdfd;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    border: 1px solid #eee;
+    transition: 0.3s ease;
+}
+
+.service_card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+}
+
+.service_card i {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+/* --- Section 4: Team Gallery --- */
+.team_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.team_card {
+    background: white;
+    padding: 10px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s ease;
+    border: 1px solid transparent;
+}
+
+.team_img_box {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 350px;
+    margin-bottom: 20px;
+}
+
+.team_img_box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(197, 160, 89, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+
+.team_card:hover .team_img_box img {
+    transform: scale(1.1);
+}
+
+.team_card:hover .team_overlay {
+    opacity: 1;
+}
+
+.team_card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.team_info h5 {
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    color: var(--dark);
+}
+
+.team_info p {
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.team_overlay .social_icons {
+    display: flex;
+    gap: 15px;
+}
+
+.team_overlay .social_icons a {
+    width: 40px;
+    height: 40px;
+    background: white;
+    color: var(--dark);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.team_overlay .social_icons a:hover {
+    background: var(--dark);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .team_img_box {
+        height: 400px;
+    }
+}
+
+/* --- Secction 5: Careers --- */
+.job_list {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.job_card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #f0f0f0;
+    margin-bottom: 25px;
+    transition: 0.4s;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.job_main_info {
+    padding: 35px 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dept_badge {
+    background: rgba(197, 160, 89, 0.1);
+    color: var(--gold);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.apply_trigger {
+    background: var(--dark);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.apply_trigger:hover {
+    background: var(--gold);
+    transform: scale(1.05);
+}
+
+.job_details_toggle {
+    max-height: 0;
+    overflow: hidden;
+    background: #fafafa;
+    transition: 0.4s ease-out;
+    padding: 0 40px;
+}
+
+.job_card.expanded .job_details_toggle {
+    max-height: 300px;
+    padding: 25px 40px;
+    border-top: 1px solid #eee;
+}
+
+/* --- Clean Filter Bar Styling --- */
+.filter_container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.filter_btn {
+    background: white;
+    border: 1px solid #e0e0e0;
+    padding: 12px 30px;
+    border-radius: 50px; /* Modern Pill Shape */
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--dark);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.filter_btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.filter_btn.active {
+    background: var(--gold) !important;
+    color: white !important;
+    border-color: var(--gold) !important;
+    box-shadow: 0 6px 15px rgba(197, 160, 89, 0.3);
+}
+
+/* --- Modals & Overlays (FIXED GAPS) --- */
+.career_modal_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 18, 18, 0.9); /* Deep dark overlay */
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px); /* Premium Glass Effect */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10005;
+}
+
+.career_modal_overlay, .success_full_overlay {
+    position: fixed; /* This prevents them from taking up space in the grid */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.career_modal_card {
+    background: #ffffff;
+    padding: 60px;
+    border-radius: 40px; /* Softer, luxury curves */
+    width: 95%;
+    max-width: 700px;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    animation: modalScaleUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes modalScaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.success_content_box, .career_modal_card {
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    animation: modalFadeUp 0.5s ease;
+}
+
+.success_full_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: none;
+    background: rgba(0, 0, 0, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes modalFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    } to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Checkmark Animation */
+.checkmark_circle_wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+}
+
+.checkmark_circle {
+    stroke: var(--gold);
+    stroke-width: 2;
+    fill: none;
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark_check {
+    stroke: var(--gold);
+    stroke-width: 3;
+    fill: none;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes stroke {
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* --- Section 6: Get In Touch --- */
+.get_in_touch_section {
+    background: #f9f9f9; /* Light gray background from image */
+    padding-top: 60px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.touch_title {
+    font-family: 'Dancing Script',cursive;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.touch_col h4 {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #444;
+    text-transform: capitalize;
+}
+
+.touch_col p {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.6;
+}
+
+.about_summary_text {
+    text-align: center;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.green_copyright_bar {
+    background: #5cb85c;
+    color: white;
+    padding: 15px 0;
+    margin-top: 50px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .touch_col {
+        margin-bottom: 40px;
+    }
+}
+
+/* Utilities */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.view_more_btn {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.luxury_divider {
+    height: 3px;
+    width: 50px;
+    background: var(--gold);
+    margin: 20px auto 0;
+    border-radius: 2px;
+}
+
+/* Form Layout Fixes */
+.form_row {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 5px;
+}
+
+.input_container {
+    margin-bottom: 25px;
+    flex: 1;
+    text-align: left;
+}
+
+.input_container label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.input_container label i {
+    color: var(--gold);
+    margin-right: 8px;
+}
+
+.career_modal_card input {
+    width: 100%;
+    padding: 16px 20px;
+    background: #fcfcfc;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.career_modal_card input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(197, 160, 89, 0.1);
+}
+
+.luxury_hint {
+    font-size: 0.7rem;
+    color: #888;
+    font-style: normal;
+    margin-top: 8px;
+    display: block;
+}
+
+/* Close Button Stylings */
+.close_modal {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 2.2rem;
+    cursor: pointer;
+    color: #ccc;
+    transition: 0.4s;
+}
+
+.close_modal:hover {
+    color: darkred;
+    transform: scale(1.05);
+}
+
+/* Luxury Submit Button */
+.submit_luxury_btn {
+    background: var(--dark);
+    color: white;
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-top: 15px;
+}
+
+.submit_luxury_btn:hover {
+    background: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(197, 160, 89, 0.4);
+}
+
+@media (max-width: 650px) {
+    .form_row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .career_modal_card {
+        padding: 40px 25px;
+    }
+}
+
+/* --- Resume Preview Styling --- */
+.cv_input_wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cv_input_wrapper input {
+    padding-right: 60px !important; /* Make room for the icon */
+}
+
+.file_preview_box {
+    position: absolute;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 1.1rem;
+    color: #bbb;
+}
+
+/* Icon Color Variants */
+.file_preview_box.pdf_active {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid rgba(52, 152, 219, 0.2);
+    transform: scale(1.1);
+}
+
+
+.file_preview_box.word_active {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+    border: 1px solid rgba(52, 152, 219, 0.2);
+    transform: scale(1.1);
+}
+
+.file_preview_box.drive_active {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    transform: scale(1.1);
+}

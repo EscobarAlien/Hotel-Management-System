@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelHut | Admin Intelligence</title>
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="./adminDashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="admin_body">
+    <script>
+        if (localStorage.getItem("role") !== "admin") {
+            window.location.href = "../login/login.html";
+        }
+    </script>
+
+    <aside class="admin_sidebar">
+        <div class="sidebar_brand">
+            <div class="brand_box">H</div>
+            <span>Command Center</span>
+        </div>
+        <nav class="sidebar_nav">
+            <a href="#" class="active"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="../addHotelRoom/addingHotelRoom.html"><i class="fas fa-plus-circle"></i> Add Room</a>
+            <a href="../myBooking/displayBooking.html"><i class="fas fa-edit"></i> Manage Stays</a>
+            <a href="../roomsPage/rooms.html"><i class="fas fa-door-open"></i> Live View</a>
+            <div class="nav_divider"></div>
+            <button onclick="downloadExecutiveReport()" class="btn_report"><i class="fas fa-file-pdf"></i> PDF Report</button>
+        </nav>
+    </aside>
+
+    <main class="admin_main_content" id="reportArea">
+        <header class="dashboard_top_bar">
+            <h1>Executive <span>Intelligence</span></h1>
+            <div class="notifications_trigger" onclick="toggleNotifications()">
+                <i class="fas fa-bell"></i>
+                <span class="notify_dot" id="notifyCount">0</span>
+                <div class="notifications_panel" id="notifyPanel">
+                    <h6>High-Value Alerts</h6>
+                    <div id="alertList">
+                        <p class="text-muted small p-3">No recent elite bookings.</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="handover_container mb-5">
+            <div class="handover_card glass_effect">
+                <div class="handover_header">
+                    <div>
+                        <h4 class="mb-0" style="color: var(--text-muted);"><i class="fas fa-sticky-note me-2 text-warning"></i> Manager Handover</h4>
+                        <p class="text-muted small mb-0">Active notes for the next executive shift</p>
+                    </div>
+                    <button class="btn_table_action" onclick="saveHandoverNote()">
+                        <i class="fas fa-save"></i> SAVE NOTE
+                    </button>
+                </div>
+                <textarea id="handoverNoteArea" class="handover_textarea" placeholder="Type shift updates, VIP requests, or maintainance alerts here..."></textarea>
+                <div class="handover_footer">
+                    <span id="noteTimestamp" class="small text-muted">Last updated: Never</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats_grid mb-5">
+            <div class="stat_card">
+                <i class="fas fa-wallet"></i>
+                <div>
+                    <p>Total Revenue</p>
+                    <h2 id="totalRevenue">₹0</h2>
+                </div>
+            </div>
+            <div class="stat_card">
+                <i class="fas fa-project-diagram"></i>
+                <div>
+                    <p>Projected (Next Month)</p>
+                    <h2 id="projectedRevenue" style="color: #2ecc71;">₹0</h2>
+                </div>
+            </div>
+            <div class="stat_card">
+                <i class="fas fa-percentage"></i>
+                <div>
+                    <p>Occupancy</p>
+                    <h2 id="occupancyRate">0%</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="target_card mb-5">
+            <div class="target_header">
+                <div><h4>Monthly Revenue Goal</h4>
+                <p class="text-muted small">March 2026 Tracking</p>
+            </div>
+            <div class="text-end">
+                <h3 id="targetPercentage" style="color: var(--gold); margin: 0;">0%</h3>
+            </div>
+            </div>
+            <div class="progress_track">
+                <div id="progressFill" class="progress_fill"></div>
+            </div>
+            <div class="target_footer mt-3">
+                <span>Current : <strong id="currentRevenueText"></strong></span>
+                <span>Target : <strong>₹5,00,000</strong></span>
+            </div>
+        </section>
+
+        <section class="container mt-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="chart_container">
+                        <div class="chart_header">
+                            <h4>Monthly Revenue Flow</h4>
+                            <p>Revenue generated across all suite catagories</p>
+                        </div>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            <div class="col-lg-4">
+                <div class="chart_container">
+                    <div class="chart_header">
+                        <h4>Suite Popularity</h4>
+                        <p>Stays Per Suite Type</p>
+                    </div>
+                    <canvas id="roomPopChart"></canvas>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <section class="occupancy_section">
+            <div class="chart_header mb-4">
+                <h4>Live Suite Occupancy</h4>
+                <p>Real-time status of all luxury units</p>
+            </div>
+            <div class="table_responsive">
+                <table class="luxury_table">
+                    <thead>
+                        <tr>
+                            <th>Room #</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="occupancyTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="occupancy_section mt-5">
+            <div class="chart_header mb-4">
+                <h4>Elite Support Tickets</h4>
+                <p>Manage and resolve guest inquiries</p>
+            </div>
+            <div class="table_responsive">
+                <table class="luxury_table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Guest</th>
+                            <th>Issue</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="row mt-5">
+            <div class="col-lg-7">
+                <section class="occupancy_section h-100">
+                    <div class="chart_header mb-4">
+                        <h4>Predictive Heatmap</h4>
+                        <p>Real-time visual floor plan status</p>
+                    </div>
+                    <div id="occupancyHeatmap" class="heatmap_grid">
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-5">
+                <section class="occupancy_section h-100">
+                    <div class="chart_header mb-4">
+                        <h4>Supply Chain Intelligence</h4>
+                        <p>Automated low-stock detection</p>
+                    </div>
+                    <div id="inventoryAlerts" class="inventory_list">
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="inventoryModal" class="luxury_modal">
+            <div class="modal_content glass_effect">
+                <div class="modal_header">
+                    <h4 id="modalItemName">Update Stock</h4>
+                    <button onclick="closeModal()" class="btn_close">&times;</button>
+                </div>
+                <div class="modal_body">
+                    <div class="input_group">
+                        <label style="color: white;">Current Stock Level</label>
+                        <div class="counter_wrapper">
+                            <button onclick="adjustLocalCount(-1)">-</button>
+                            <input type="number" id="modalQuantityInput" value="0" title="Quantity">
+                            <button onclick="adjustLocalCount(1)">+</button>
+                        </div>
+                    </div>
+                    <p class="text-muted small mt-2" style="color: var(--text-muted);">Minimum required: <span id="modalMinReq">0</span> units</p>
+                </div>
+                <div class="modal_footer">
+                    <button class="btn_table_action" onclick="closeModal()">Cancel</button>
+                    <button class="btn_report" id="saveInventoryBtn" style="width: auto; padding: 10px 25px;">Update Elite Records</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../bootstrap/bootstrap.js"></script>
+    <script src="../navbar/navbar.js"></script>
+    <script src="./adminDashboard.js"></script>
+</body>
+</html>

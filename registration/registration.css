@@ -1,0 +1,446 @@
+:root {
+  --gold: #c5a059;
+  --dark: #111111;
+  --glass: rgba(255, 255, 255, 0.95);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1920') center/cover no-repeat fixed;
+}
+
+.luxury_regis_wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.registration_card {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  background: var(--glass);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+}
+
+/* Left Panel */
+.regis_info_panel {
+  flex: 1;
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+              url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 60px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sub_gold {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.regis_info_panel h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin: 15px 0;
+}
+
+.regis_info_panel h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.trust_badges {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+  font-size: 0.8rem;
+}
+
+.trust_badges i {
+  color: var(--gold);
+  margin-right: 5px;
+}
+
+/* Right Panel Form */
+.regis_form_panel {
+  flex: 1.4;
+  padding: 60px;
+}
+
+.form_header h2 {
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.form_header h2 span {
+  color: var(--gold);
+}
+
+.form_header p {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 40px;
+}
+
+.input_row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.input_group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.input_group label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.input_group label i {
+  color: var(--gold);
+  margin-right: 5px;
+}
+
+.input_group span {
+  text-transform: capitalize;
+  font-size: 0.8rem;
+  color: white;
+}
+
+input, select {
+  padding: 14px 18px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  outline: none;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+
+input:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 5px 15px rgba(197, 160, 89, 0.1);
+}
+
+.password_field .toggle_pass {
+  position: absolute;
+  right: 15px;
+  top: 38px;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.terms_check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 25px 0;
+  font-size: 0.8rem;
+  color: white;
+}
+
+.terms_check span {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.terms_check span a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.submit_luxury_btn {
+  width: 100%;
+  background: var(--dark);
+  color: white;
+  padding: 18px;
+  border: none;
+  border-radius: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  transition: 0.4s;
+}
+
+.submit_luxury_btn:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
+}
+
+.social_divider {
+  text-align: center;
+  margin: 30px 0;
+  position: relative;
+}
+
+.social_divider::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #eee;
+  left: 0;
+  top: 50%;
+  z-index: 1;
+}
+
+.social_divider span {
+  background: white;
+  padding: 0 15px;
+  position: relative;
+  z-index: 2;
+  font-size: 0.75rem;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+.social_auth {
+  display: flex;
+  gap: 15px;
+}
+
+.social_btn {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #eee;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social_btn img {
+  width: 18px;
+}
+
+.social_btn:hover {
+  background: #f9f9f9;
+  border-color: #ccc;
+}
+
+.login_link {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.login_link a {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login_link a:hover {
+  color: blue;
+}
+
+/* --- Success Popup Styling --- */
+.success_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  display: none; /* Controlled by JS */
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.success_card {
+  background: white;
+  padding: 60px;
+  border-radius: 35px;
+  text-align: center;
+  max-width: 450px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  animation: popupFadeUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+.success_card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-top: 25px;
+  color: var(--dark);
+}
+
+.success_card p {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 15px 0 30px;
+  line-height: 1.6;
+}
+
+.redirect_timer {
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Checkmark Drawing Animation */
+.checkmark_wrapper {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+}
+
+.checkmark_circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke: var(--gold);
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark_check {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke: var(--gold);
+  stroke-width: 3;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+/* Role Switcher Styling */
+.role_switcher {
+  display: flex;
+  background: #f4f4f4;
+  padding: 5px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  border: 1px solid #eee;
+}
+
+.role_btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #888;
+}
+
+.role_btn.active {
+  background: white;
+  color: var(--dark);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+#adminRoleBtn.active {
+  color: var(--gold);
+}
+
+.animate_fade {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  } to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes popupFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  } to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 992px) {
+  .registration_card { flex-direction: column; }
+  .regis_info_panel { display: none; }
+  .regis_form_panel { padding: 40px; }
+}
+
+.login_side_panel {
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+              url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800') !important;
+}
+
+.form_utility {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.remember_me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+}
+
+.forgot_link {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.spinner_luxury {
+  width: 50px;
+  height: 50px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  } 100% {
+    transform: rotate(350deg);
+  }
+}

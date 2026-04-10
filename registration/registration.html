@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HotelHut | Join the Elite</title>
+    <link rel="stylesheet" href="./registration.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="nav_container">
+        <div class="nav_side nav_left">
+          <div class="menu_trigger" id="menuBtn">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav_side nav_center">
+          <div id="logo">
+            <a href="../homePage/index.html" class="logo_link">
+              <div class="logo_icon">H</div>
+              <div class="logo_name">HotelHut</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav_side nav_right">
+          <div class="profile_dropdown_container" id="profileNode">
+            </div>
+        </div>
+        </nav>
+
+        <div class="fullscreen_menu" id="fullMenu">
+          <div class="menu_header">
+            <div class="menu_trigger close_icon_box" id="closeBtn">
+              <div class="hamburger active">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="menu_mini_logo">
+              <span class="mini_h">H</span> Hotel<span>Hut</span>
+            </div>
+            <div class="investors_nav">Investors <i class="fas fa-arrow-trend-up"></i></div>
+              </div>
+            <div class="menu_content">
+            <div class="primary_links" id="navigation">
+            </div>
+            <div class="secondary_links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Use</a>
+              <a href="#">Impact Reporting</a>
+              <a href="#">Safety Policy</a>
+            </div>
+          </div>
+        </div>
+
+    <main class="luxury_regis_wrapper">
+      <div class="registration_card">
+        <div class="regis_info_panel">
+          <div class="panel_content">
+            <span class="sub_gold">EST. 2026</span>
+            <h1>Away from Home, <br><span>Yet Feels Like Home</span></h1>
+            <p>Join our exclusive community to unlock member-only rates, late check-outs, and curated luxury experiences.</p>
+            <div class="trust_badges">
+              <span><i class="fas fa-shield-alt"></i> Secure Data</span>
+              <span><i class="fas fa-crown"></i> Elite Perks</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="regis_form_panel">
+          <div class="form_header">
+            <h2>Join <span>HotelHut</span></h2>
+            <p>Please enter your details to join HotelHut</p>
+            <p>Select your account type to begin</p>
+          </div>
+
+          <div class="role_switcher">
+            <button type="button" class="role_btn active" id="userRoleBtn" onclick="switchRole('user')">User</button>
+            <button type="button" class="role_btn" id="adminRoleBtn" onclick="switchRole('admin')">Admin</button>
+          </div>
+
+          <form id="luxuryForm">
+            <input type="hidden" name="role" id="userRole" value="user">
+
+            <div class="input_row">
+              <div class="input_group">
+                <label><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" name="name" placeholder="John Doe" required>
+                <span><small>Enter your Full Name</small></span>
+              </div>
+              <div class="input_group">
+                <label><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" name="email" placeholder="john@example.com" required>
+                <span><small>Enter your Email ID</small></span>
+              </div>
+            </div>
+
+            <div id="adminSecretSection" style="display: none;" class="animate_fade">
+              <div class="input_group mb-4">
+                <label style="color: var(--gold);"><i class="fas fa-key"></i> Admin Access Key</label>
+                <input type="password" name="adminSecret" id="adminSecret" placeholder="Enter Secret Authorization Code">
+                <small class="luxury_hint">Required for administrative privileges.</small>
+              </div>
+            </div>
+
+            <div class="input_row">
+              <div class="input_group password_field">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" name="password" id="pass" placeholder="••••••••" required>
+                <i class="fas fa-eye toggle_pass" onclick="togglePass('pass')"></i>
+                <span><small>Enter your Password</small></span>
+              </div>
+              <div class="input_group password_field">
+                <label><i class="fas fa-check-double"></i> Confirm Password</label>
+                <input type="password" name="confirmPassword" id="cPass" placeholder="••••••••" required>
+                <i class="fas fa-eye toggle_pass" onclick="togglePass('cPass')"></i>
+                <span><small>Enter your Password Again</small></span>
+              </div>
+            </div>
+
+            <div class="input_row">
+              <div class="input_group">
+                <label><i class="fas fa-phone"></i> Mobile Number</label>
+                <input type="tel" name="mobileNo" placeholder="091 00000 00000" required>
+              </div>
+              <div class="input_group">
+                <label><i class="fas fa-venus-mars"></i> Gender</label>
+                <select name="gender" title="Select Gender" required>
+                  <option value="" disabled selected>Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="terms_check">
+              <input type="checkbox" id="terms" required>
+              <label for="terms">I agree to the <span><a href="#">Terms & Conditions</a></span> and Privacy Policy.</label>
+            </div>
+
+            <button type="submit" class="submit_luxury_btn">
+              <span id="submitText">CREATE USER ACCOUNT</span>
+              <i class="fas fa-crown" id="adminIcon" style="display: none;"></i>
+              <i class="fas fa-arrow-right" id="userIcon"></i>
+            </button>
+
+            <div class="social_divider"><span>Or Register With</span></div>
+
+            <div class="social_auth">
+              <button type="button" class="social_btn"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google"> Google</button>
+              <button type="button" class="social_btn"><i class="fab fa-apple"></i> Apple</button>
+            </div>
+
+            <p class="login_link">Already have an account? <a href="../login/login.html">Login</a></p>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <div id="successOverlay" class="success_overlay">
+      <div class="success_card">
+        <div class="checkmark_wrapper">
+            <svg class="checkmark_svg" viewBox="0 0 52 52">
+                <circle class="checkmark_circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark_check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+        </div>
+        <h2>Welcome to the Elite</h2>
+        <p>Your account has been successfully created. Prepare for an unparalleled luxury experience.</p>
+        <div class="redirect_timer">Redirecting to login page <span id="timer">3</span>s...</div>
+      </div>
+    </div>
+
+    <script src="../navbar/navbar.js"></script>
+    <script src="./registration.js"></script>
+    <script src="../bootstrap/bootstrap.js"></script>
+  </body>
+</html>
